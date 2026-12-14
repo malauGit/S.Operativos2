@@ -1,0 +1,23 @@
+# Extensión de compose.yaml para limitar recursos del servicio ollama (cgroups v2).
+# Uso:
+#   docker compose -f compose.yaml -f compose.limites.yaml up -d
+#
+# OJO: la indentación es obligatoria. Sin ella Compose falla con
+# "services must be a mapping".
+#
+# Valores usados en cada experimento (dejar activo solo UNO a la vez):
+#
+#   Experimento 2 (memoria, activo por defecto)
+#     mem_limit: 1024m  +  memswap_limit: 1024m   -> llama3.2:1b termina por OOM killer
+#
+#   Experimento 3 (CPU, con memoria holgada para aislar el efecto)
+#     mem_limit: 2048m  +  memswap_limit: 2048m
+#     cpus: "2.0"   -> cpu.max = 200000 100000
+#     cpus: "0.5"   -> cpu.max = 50000 100000
+#     (sin límite de CPU: omitir la línea cpus)
+
+services:
+  ollama:
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    # cpus: "0.5"
